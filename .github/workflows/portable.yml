@@ -20,7 +20,7 @@ jobs:
           curl -fsSL --retry 3 "$base/$artifact" -o "$artifact"
           curl -fsSL --retry 3 "$base/SHA256SUMS.txt" -o SHA256SUMS.txt
           grep -F "  $artifact" SHA256SUMS.txt | sha256sum -c -
-          if [ "$RUNNER_OS" = Windows ]; then unzip -q "$artifact"; else tar xzf "$artifact"; fi
+          if [ "$RUNNER_OS" = Windows ]; then tar.exe -xf "$artifact"; else tar xzf "$artifact"; fi
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
