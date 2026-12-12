@@ -260,7 +260,9 @@ class App:
         w.bind("<F5>", lambda e: self.refresh())
         w.bind("<Control-o>", lambda e: self.choose())
         self.empty()
-        if self.cfg.get("recent"):
+        if "--demo" in sys.argv:
+            self.open(DEMO)
+        elif self.cfg.get("recent"):
             self.open(Path(self.cfg["recent"][0]))
 
     def empty(self):

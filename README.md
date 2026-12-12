@@ -11,6 +11,8 @@ Compare the vertical structure of two soundings on a common diagram, inspect obs
 
 ![Two synthetic profiles in TephiPair](workstation.png)
 
+[Windows portable](https://github.com/saifal525/TephiPair-Open/releases/download/v1.0.0-beta.3/TephiPair-Windows-x64-Portable.zip) · [Linux portable](https://github.com/saifal525/TephiPair-Open/releases/download/v1.0.0-beta.3/TephiPair-Linux-x64-Portable.tar.gz) · [Source setup](#source-setup)
+
 ## What can you learn from a sounding?
 
 [Follow the illustrated demo and glossary](GUIDE.md) or open **Guide** in the app, even offline. Try a short lab on how the choice of comparison time changes the interpretation of atmospheric instability.
@@ -20,18 +22,32 @@ Compare the vertical structure of two soundings on a common diagram, inspect obs
 | ![Daily CAPE differences](same-cycle.png) | ![Moisture and inversion contrast](contrast.png) |
 | At Synthetic Alpha the change in CAPE reverses sign when the reference shifts from 12 to 24 hours earlier. | Contrast a dry low-level inversion at Bravo with a warm, moist profile at Alpha. |
 
-## Start here
+## Download and launch
 
-1. [Download source](https://github.com/saifal525/TephiPair-Open/archive/refs/heads/main.zip) or choose a [versioned release](https://github.com/saifal525/TephiPair-Open/releases).
-2. Extract the entire ZIP into a writable folder. Install 64-bit [Python 3.12](https://www.python.org/downloads/) with Tcl/Tk and pip. A portable executable is not included.
-3. On Windows double-click **Start-TephiPair.bat**. On macOS or Linux run `sh start-tephipair.sh` from the extracted folder. First launch creates a local .venv and installs pinned packages from PyPI. Later launches check installed versions locally.
-4. Choose **Explore Demo Soundings** or **Open Soundings Folder** (Ctrl+O).
-5. Select Synthetic Alpha for a moist convective atmosphere or Synthetic Bravo for a dry low-level inversion. Both are fictional. [demo.py](demo.py) generates all eight profiles mathematically.
-6. Select dates and UTC times for A and B. Try **Same cycle** for exactly 24 hours earlier. **Previous** uses the last available observation before the latest. A missing match leaves B blank. **Manual** lets you change either time. **Single** hides the comparison. **Cross station** enables a separate B station.
-7. Switch between Skew-T and tephigram. Hover near a black temperature trace for the closest level. Drag along it with pan and zoom off to start a parcel at a measured level. Choose a parcel preset to reset. Scroll the diagnostic table to see A minus B. **Swap** reverses the difference.
-8. Use **Export charts** for 300 dpi PNG, SVG or PDF of the current view. Choose Single for one chart. **Diagnostics CSV** writes the displayed values to a new file.
+[Download Beta 3](https://github.com/saifal525/TephiPair-Open/releases/tag/v1.0.0-beta.3) and extract into a **new writable folder**. Choose one edition. Neither requires a cloud account. Verify the archive with SHA256SUMS.txt before opening it.
 
-## Linux desktop
+| Computer | Portable download | How to open |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/saifal525/TephiPair-Open/releases/download/v1.0.0-beta.3/TephiPair-Windows-x64-Portable.zip) | Extract all, open TephiPair and double-click Start-TephiPair.bat. |
+| Ubuntu 24.04 x86-64 | [Linux tar.gz](https://github.com/saifal525/TephiPair-Open/releases/download/v1.0.0-beta.3/TephiPair-Linux-x64-Portable.tar.gz) | Extract in your home directory. In the TephiPair folder run `sh start-tephipair.sh`. |
+
+Both portable archives include Python, Tk, the pinned scientific libraries, the guide and the synthetic data. They run offline without pip or a setup wizard. Keep the extracted files together. Use a desktop session. These unsigned application bundles still need standard operating system libraries. Windows needs the [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). Ubuntu needs libquadmath0 and an X11 or XWayland display. The first run creates local library aliases in the extracted folder. If the launcher reports a missing system library, install it through the system vendor or use the source edition.
+
+## Source setup
+
+1. [Download the source ZIP](https://github.com/saifal525/TephiPair-Open/releases/download/v1.0.0-beta.3/TephiPair-Source.zip) and extract it. Use a different folder from the portable edition.
+2. Start the same launcher as above. On macOS install Python 3.12 with Tk first and run `sh start-tephipair.sh`.
+3. If Python 3.12 with Tk is missing on Windows x64 or Linux x86-64, the launcher asks before downloading a pinned [Astral standalone Python](https://github.com/astral-sh/python-build-standalone/releases/tag/20261211) from GitHub. It verifies SHA-256 before extraction into .runtime. You can decline and install Python yourself. The wizard creates .venv, checks the packages, downloads missing versions from PyPI, then verifies imports. Select **Launch TephiPair**. Future launches check installed versions locally and skip the wizard when ready. Run the source launcher with `--repair` to reinstall damaged packages. No global Python settings are changed.
+
+## Explore the demo
+
+1. Choose **Explore Demo Soundings** or **Open Soundings Folder** (Ctrl+O).
+2. Select Synthetic Alpha for a moist convective atmosphere or Synthetic Bravo for a dry low-level inversion. Both are fictional. [demo.py](demo.py) generates all eight profiles mathematically.
+3. Select dates and UTC times for A and B. Try **Same cycle** for exactly 24 hours earlier. **Previous** uses the last available observation before the latest. A missing match leaves B blank. **Manual** lets you change either time. **Single** hides the comparison. **Cross station** enables a separate B station.
+4. Switch between Skew-T and tephigram. Hover near a black temperature trace for the closest level. Drag along it with pan and zoom off to start a parcel at a measured level. Choose a parcel preset to reset. Scroll the diagnostic table to see A minus B. **Swap** reverses the difference.
+5. Use **Export charts** for 300 dpi PNG, SVG or PDF of the current view. Choose Single for one chart. **Diagnostics CSV** writes the displayed values to a new file.
+
+## Linux source prerequisites
 
 Use the same source ZIP on Linux. Extract it into a writable directory in your home folder. Open a terminal there. On Ubuntu 24.04, if the Python desktop components are missing, install them with your package manager.
 
@@ -45,7 +61,7 @@ Then run as your normal user in a graphical session.
 sh start-tephipair.sh
 ```
 
-The first launch needs internet access. The second can run offline. Use a separate extraction for each operating system because virtual environments are platform-specific. On other distributions install Python 3.12 with Tk and venv from your distribution first.
+The source edition first launch needs internet access. The second can run offline. Use a separate extraction for each operating system because virtual environments are platform-specific. The optional local download requires curl, tar and sha256sum. On other distributions install Python 3.12 with Tk and venv from your distribution first.
 
 ## Organize local profiles
 
@@ -87,7 +103,7 @@ For custom headers, close the app and add a top-level "mapping" object to prefer
 
 ## Troubleshooting and manual setup
 
-Windows x64 is the local development platform. Linux desktop smoke tests use a virtual display on Ubuntu. macOS receives core tests. Use a desktop session with Tk. On Linux install the matching Tk and venv components from your distribution. A large first scan can take time. If a folder moves, open its new location. If setup fails, check Python 3.12, internet access on first launch, free space and write permissions. A fresh extraction avoids a stale virtual environment.
+Windows x64 is the local development platform. Linux desktop smoke tests cover Ubuntu 24.04 under WSLg and source CI uses Xvfb. macOS receives core tests. Use a desktop session with Tk. On Linux install the matching Tk and venv components from your distribution. A large first scan can take time. If a folder moves, open its new location. If setup fails, check Python 3.12, internet access on first launch, free space and write permissions. A fresh extraction avoids a stale virtual environment.
 
 ```sh
 python -m venv .venv
