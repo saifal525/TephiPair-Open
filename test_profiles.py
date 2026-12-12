@@ -1,3 +1,5 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 import unittest, tempfile
 from demo import generate
 from profiles import Path, datetime, timedelta, np, scan, parse, pair, stamp, diagnose
@@ -22,9 +24,16 @@ class Test(unittest.TestCase):
         for r in g.values():
             a, b = pair(r, "Same cycle")
             self.assertEqual(a - b, timedelta(days=1))
-            self.assertEqual(pair(r, "Previous")[1].minute, 30)
+            self.assertEqual(pair(r, "Previous")[1].hour, 0)
             self.assertIsNone(pair({a: 1}, "Previous")[1])
             self.assertIsNone(pair(r, "Single")[1])
+
+    def test_utc(self):
+        from app import utc_clock
+
+        self.assertEqual(utc_clock(datetime(2026, 1, 1, 12)), "12:00Z")
+        self.assertEqual(utc_clock(datetime(2026, 1, 1, 6, 37, 5)), "06:37:05Z")
+        self.assertEqual(stamp("20260101_0637Z").minute, 37)
 
     def test_nested(self):
         sub = self.f.parent / "2026" / "January"

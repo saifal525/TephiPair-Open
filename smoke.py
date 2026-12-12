@@ -1,3 +1,5 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 from app import App, Path, tk, DEMO, sys, filedialog
 from datetime import timedelta
 import tempfile
@@ -12,7 +14,11 @@ with tempfile.TemporaryDirectory() as tmp:
     a.open(DEMO)
     w.update()
     assert len(a.axes) == 2, a.status.get()
-    if "--capture" in sys.argv:
+    assert "A − B" in a.status.get()
+
+    def capture(name):
+        if "--capture" not in sys.argv:
+            return
         w.lift()
         w.update()
         import time
@@ -21,9 +27,18 @@ with tempfile.TemporaryDirectory() as tmp:
         x, y = w.winfo_rootx(), w.winfo_rooty()
         ImageGrab.grab(
             (x, y, x + w.winfo_width(), y + w.winfo_height()), all_screens=True
-        ).save("workstation.png")
+        ).save(name)
+
+    capture("workstation.png")
+    assert a.time[0].get() == "12:00Z" and a.time[1].get() == "00:00Z"
+    a.help()
+    w.update()
+    guide = next(c for c in w.winfo_children() if isinstance(c, tk.Toplevel))
+    assert any(len(getattr(child, "images", [])) == 3 for child in guide.winfo_children())
+    guide.destroy()
     a.mode.set("Same cycle")
     a.latest()
+    capture("same-cycle.png")
     a.swap()
     assert a.selected(1) - a.selected(0) == timedelta(days=1)
     a.station.current(1)
@@ -32,6 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert a.name(0) != a.name(1)
     a.kind.set("Tephigram")
     a.render()
+    capture("contrast.png")
     w.geometry("1000x700")
     w.update()
     assert len(a.axes) == 2, a.status.get()

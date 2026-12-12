@@ -11,6 +11,15 @@ Compare the vertical structure of two soundings on a common diagram, inspect obs
 
 ![Two synthetic profiles in TephiPair](workstation.png)
 
+## What can you learn from a sounding?
+
+[Follow the illustrated demo and glossary](GUIDE.md) or open **Guide** in the app, even offline. Try a short lab on how the choice of comparison time changes the interpretation of atmospheric instability.
+
+| Compare yesterday at the same hour | Compare two stations at the same time |
+| --- | --- |
+| ![Daily CAPE differences](same-cycle.png) | ![Moisture and inversion contrast](contrast.png) |
+| At Synthetic Alpha the change in CAPE reverses sign when the reference shifts from 12 to 24 hours earlier. | Contrast a dry low-level inversion at Bravo with a warm, moist profile at Alpha. |
+
 ## Start here
 
 1. [Download source](https://github.com/saifal525/TephiPair-Open/archive/refs/heads/main.zip) or choose a [versioned release](https://github.com/saifal525/TephiPair-Open/releases).
@@ -22,22 +31,38 @@ Compare the vertical structure of two soundings on a common diagram, inspect obs
 7. Switch between Skew-T and tephigram. Hover near a black temperature trace for the closest level. Drag along it with pan and zoom off to start a parcel at a measured level. Choose a parcel preset to reset. Scroll the diagnostic table to see A minus B. **Swap** reverses the difference.
 8. Use **Export charts** for 300 dpi PNG, SVG or PDF of the current view. Choose Single for one chart. **Diagnostics CSV** writes the displayed values to a new file.
 
+## Linux desktop
+
+Use the same source ZIP on Linux. Extract it into a writable directory in your home folder. Open a terminal there. On Ubuntu 24.04, if the Python desktop components are missing, install them with your package manager.
+
+```sh
+sudo apt install python3.12 python3-tk python3-venv
+```
+
+Then run as your normal user in a graphical session.
+
+```sh
+sh start-tephipair.sh
+```
+
+The first launch needs internet access. The second can run offline. Use a separate extraction for each operating system because virtual environments are platform-specific. On other distributions install Python 3.12 with Tk and venv from your distribution first.
+
 ## Organize local profiles
 
 ```text
 Soundings/
   Alpine Ridge/
-    2026/January/20260101_0630Z.csv
-    2026/January/20260102_0630Z.csv
+    2026/January/20260101_0000Z.csv
+    2026/January/20260102_0000Z.csv
   Lake View/
-    20260102_1815Z.txt
+    20260102_1200Z.txt
 ```
 
 Select Alpine Ridge alone or choose Soundings to discover both stations. Auto treats year folders as date partitions. Settings lets you force a single folder or first-level station subfolders. Distinct station metadata separates observations within a folder. Use separate folders for distinct locations without identifiers. Duplicate observation times within a station are excluded. Refresh with F5 after edits. Review **Scan report** for rejected inputs.
 
 ## Input contract
 
-One observation per UTF-8 CSV, TSV or TXT file up to 8 MB. Use commas, semicolons, tabs or whitespace. A minimal file named 20260102_1815Z.csv could contain
+One observation per UTF-8 CSV, TSV or TXT file up to 8 MB. Use commas, semicolons, tabs or whitespace. A minimal file named 20260102_1200Z.csv could contain
 
 ```csv
 pressure_hPa,temperature_C,dewpoint_C,height_m,windDirection_deg,windSpeed_kt
@@ -62,7 +87,7 @@ For custom headers, close the app and add a top-level "mapping" object to prefer
 
 ## Troubleshooting and manual setup
 
-Windows x64 is the local development platform. Linux and macOS are compatibility targets. Use a desktop session with Tk. On Linux install the matching Tk and venv components from your distribution. A large first scan can take time. If a folder moves, open its new location. If setup fails, check Python 3.12, internet access on first launch, free space and write permissions. A fresh extraction avoids a stale virtual environment.
+Windows x64 is the local development platform. Linux desktop smoke tests use a virtual display on Ubuntu. macOS receives core tests. Use a desktop session with Tk. On Linux install the matching Tk and venv components from your distribution. A large first scan can take time. If a folder moves, open its new location. If setup fails, check Python 3.12, internet access on first launch, free space and write permissions. A fresh extraction avoids a stale virtual environment.
 
 ```sh
 python -m venv .venv
@@ -77,5 +102,7 @@ python app.py
 ## Authorship and reuse
 
 [Saif Obaid Saif AlDarmaki](https://github.com/saifal525) · [Citation](CITATION.cff) · [Apache License 2.0](LICENSE) · [Third-party software](THIRD_PARTY_NOTICES.md)
+
+**Saif AlDarmaki productions** · Copyright © 2026 Saif Obaid Saif AlDarmaki. See [NOTICE](NOTICE). When redistributing, preserve applicable notices, include the Apache 2.0 license and identify changed files as required by Section 4. The license does not grant permission to imply endorsement.
 
 Cite the version and your sounding source separately. See [contributing](CONTRIBUTING.md), [community standards](CODE_OF_CONDUCT.md), [security](SECURITY.md) and [changes](CHANGELOG.md).

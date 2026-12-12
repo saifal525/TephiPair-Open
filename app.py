@@ -1,3 +1,5 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
@@ -24,6 +26,18 @@ BASE = Path(__file__).resolve().parent
 HOME = user_config_path("TephiPair", appauthor=False)
 DEMO = BASE / "examples" / "Soundings"
 MODES = ["Previous", "Same cycle", "Manual", "Single", "Cross station"]
+
+
+CREDIT = "Saif AlDarmaki productions"
+
+
+def utc_clock(dt):
+    return (
+        dt.time().isoformat(
+            timespec="auto" if dt.second or dt.microsecond else "minutes"
+        )
+        + "Z"
+    )
 
 
 def xy(p, t):
@@ -124,7 +138,7 @@ class App:
         self.axes = {}
         self.drag = None
         self.custom = {}
-        w.title("TephiPair   •   Atmospheric profiles")
+        w.title(f"TephiPair   •   {CREDIT}")
         w.geometry("1320x900")
         w.minsize(980, 680)
         style = ttk.Style()
@@ -139,11 +153,14 @@ class App:
         self.top.pack(fill="x")
         tk.Label(
             self.top,
-            text="TephiPair",
-            font=("Arial", 17, "bold"),
+            text=f"TephiPair   /   {CREDIT}",
+            font=("Arial", 12, "bold"),
             fg="white",
             bg="#102d42",
         ).pack(side="left", padx=10)
+
+        commands = ttk.Frame(w)
+        commands.pack(fill="x")
 
         def btn(parent, text, fn):
             ttk.Button(parent, text=text, command=fn).pack(side="left", padx=3)
@@ -155,9 +172,9 @@ class App:
             ("Load latest", self.latest),
             ("Swap", self.swap),
             ("Settings", self.settings),
-            ("Open Documentation", self.help),
+            ("Guide", self.help),
         ]:
-            btn(self.top, label, fn)
+            btn(commands, label, fn)
         self.tools = ttk.Frame(w, padding=6)
         self.tools.pack(fill="x")
 
@@ -324,9 +341,9 @@ class App:
         self.date[i]["values"] = sorted(set(str(a.date()) for a in dates), reverse=True)
         self.date[i].set(str(dt.date()) if dt else "")
         self.time[i]["values"] = [
-            str(a.time()) for a in dates if dt and a.date() == dt.date()
+            utc_clock(a) for a in dates if dt and a.date() == dt.date()
         ]
-        self.time[i].set(str(dt.time()) if dt else "")
+        self.time[i].set(utc_clock(dt) if dt else "")
 
     def latest(self):
         if not self.groups:
@@ -369,7 +386,9 @@ class App:
 
     def selected(self, i):
         if self.time[i].get():
-            return datetime.fromisoformat(self.date[i].get() + "T" + self.time[i].get())
+            return datetime.fromisoformat(
+                self.date[i].get() + "T" + self.time[i].get().removesuffix("Z")
+            )
 
     def swap(self):
         a, b = self.selected(0), self.selected(1)
@@ -413,7 +432,7 @@ class App:
                 mode = "Surface" if i in self.custom else self.parcel.get()
                 diag, trace = diagnose(rows, mode, self.custom.get(i, 0))
                 results.append(diag)
-                title = f"{'AB'[i]}   {self.name(i)}   /   {dt} UTC"
+                title = f"{'AB'[i]}   {self.name(i)}   /   {dt.date()}  {utc_clock(dt)}"
 
                 if i in self.custom:
                     title += f"   ·   {rows[self.custom[i]][0]:g} hPa"
@@ -542,7 +561,42 @@ class App:
         box.configure(state="disabled")
 
     def help(self):
-        self.document("Guide", (BASE / "README.md").read_text("utf8"))
+        win = tk.Toplevel(self.w)
+        win.title("TephiPair  /  Illustrated guide")
+        win.geometry("760x650")
+        ttk.Button(
+            win,
+            text="Explore Demo Soundings",
+            command=lambda: (win.destroy(), self.open(DEMO)),
+        ).pack(pady=6)
+        box = tk.Text(win, wrap="word", padx=18, pady=14, font=("TkDefaultFont", 11))
+        scroll = ttk.Scrollbar(win, command=box.yview)
+        scroll.pack(side="right", fill="y")
+        box.configure(yscrollcommand=scroll.set)
+        box.pack(fill="both", expand=True)
+        box.tag_configure(
+            "heading",
+            font=("TkDefaultFont", 14, "bold"),
+            foreground="#16576a",
+            spacing1=10,
+            spacing3=5,
+        )
+        box.images = []
+        for line in (BASE / "GUIDE.md").read_text("utf8").splitlines():
+            if line.startswith("!["):
+                image = tk.PhotoImage(
+                    file=str(BASE / line.split("](")[1][:-1])
+                ).subsample(2)
+                box.images.append(image)
+                box.image_create("end", image=image)
+                box.insert("end", "\n")
+            else:
+                box.insert(
+                    "end",
+                    line.lstrip("# ").replace("**", "") + "\n",
+                    "heading" if line.startswith("#") else "body",
+                )
+        box.configure(state="disabled")
 
     def report(self):
         self.document(

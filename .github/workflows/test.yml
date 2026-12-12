@@ -20,3 +20,7 @@ jobs:
       - run: python -m unittest
       - if: runner.os == 'Windows'
         run: python smoke.py
+      - if: runner.os == 'Linux'
+        run: |
+          xvfb-run -a sh start-tephipair.sh --smoke
+          PIP_NO_INDEX=1 xvfb-run -a sh start-tephipair.sh --smoke

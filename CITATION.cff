@@ -4,6 +4,7 @@ message: "Please cite the software version and identify your data source."
 authors:
   - family-names: AlDarmaki
     given-names: Saif Obaid Saif
-version: 1.0.0-beta.1
+    website: "https://github.com/saifal525"
+version: 1.0.0-beta.2
 license: Apache-2.0
 repository-code: "https://github.com/saifal525/TephiPair-Open"

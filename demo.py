@@ -1,3 +1,5 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 from pathlib import Path
 import math
 
@@ -7,7 +9,7 @@ def generate(base):
         root = base / ("Synthetic " + station)
         root.mkdir(parents=True, exist_ok=True)
         for i, when in enumerate(
-            ["20260101_0630", "20260101_1815", "20260102_0630", "20260102_1815"]
+            ["20260101_0000", "20260101_1200", "20260102_0000", "20260102_1200"]
         ):
             lines = [
                 "pressure_hPa,temperature_C,dewpoint_C,height_m,windDirection_deg,windSpeed_kt"

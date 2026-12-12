@@ -1,5 +1,8 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 """Local, version-checked installation."""
 
+print("Saif AlDarmaki productions", flush=True)
 import sys, subprocess, os
 from pathlib import Path
 

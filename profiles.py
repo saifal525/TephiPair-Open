@@ -1,3 +1,5 @@
+# Copyright 2026 Saif Obaid Saif AlDarmaki
+# SPDX-License-Identifier: Apache-2.0
 """Read-only sounding catalogue and calculations."""
 
 import re, json, math, csv
